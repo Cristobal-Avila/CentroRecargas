@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.centrorecargas.controller.RolController"
+      spacing="18" alignment="CENTER"
+      prefWidth="900" prefHeight="620"
+      style="-fx-background-color: #F4F6F8;">
+
+    <padding>
+        <Insets top="25" right="35" bottom="25" left="35"/>
+    </padding>
+
+    <Label text="Administración de roles"
+           style="-fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #315B83;"/>
+
+    <VBox spacing="10"
+          style="-fx-background-color: white; -fx-background-radius: 8;">
+        <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+
+        <Label text="Datos del rol"
+               style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+        <TextField fx:id="txtNombreRol"
+                   promptText="Nombre del rol"
+                   prefHeight="38"/>
+
+        <HBox spacing="10">
+            <Button text="Crear rol" onAction="#crearRol" prefWidth="120"/>
+            <Button text="Actualizar" onAction="#actualizarRol" prefWidth="120"/>
+            <Button text="Eliminar" onAction="#eliminarRol" prefWidth="120"/>
+            <Button text="Limpiar" onAction="#limpiar" prefWidth="100"/>
+        </HBox>
+    </VBox>
+
+    <Label text="Roles registrados"
+           style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tablaRoles" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="colNombre" text="Nombre del rol" prefWidth="180"/>
+            <TableColumn fx:id="colPermisos" text="Permisos asignados" prefWidth="520"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER" spacing="15">
+        <Button text="Asignar permisos"
+                onAction="#abrirPermisos"
+                prefWidth="190" prefHeight="40"
+                style="-fx-background-color: #315B83; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Volver al panel"
+                onAction="#volverInicio"
+                prefWidth="170" prefHeight="40"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"
+           style="-fx-text-fill: #315B83;"/>
+
+</VBox>

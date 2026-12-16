@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.centrorecargas.controller.RecargaController"
+      alignment="CENTER"
+      spacing="15"
+      prefWidth="600"
+      prefHeight="650">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Button text="← Volver al inicio"
+                onAction="#volverInicio"/>
+
+        <Label text="RECARGA DE BIDONES"
+               style="-fx-font-size: 24px;
+                      -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Label text="Ingresa el RUT del cliente para consultar sus bidones."
+           style="-fx-font-size: 14px;"/>
+
+    <Separator/>
+
+    <VBox spacing="8" maxWidth="400">
+
+        <Label text="RUT del cliente"
+               style="-fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+
+            <TextField fx:id="txtRut"
+                       promptText="Ej: 12345678-9"
+                       HBox.hgrow="ALWAYS"/>
+
+            <Button text="Buscar"
+                    onAction="#buscarCliente"/>
+
+        </HBox>
+
+        <Label fx:id="lblCliente"
+               text="Cliente: -"
+               style="-fx-font-weight: bold;"/>
+
+    </VBox>
+
+    <Separator/>
+
+    <VBox spacing="10" maxWidth="400">
+
+        <Label text="Seleccionar bidón"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;"/>
+
+        <ComboBox fx:id="cmbBidones"
+                  promptText="Seleccionar bidón"
+                  maxWidth="Infinity"/>
+
+        <Label text="Recargas restantes:"
+               style="-fx-font-weight: bold;"/>
+
+        <Label fx:id="lblRecargas"
+               text="-"
+               style="-fx-font-size: 16px;"/>
+
+        <Label text="Precio de la recarga:"
+               style="-fx-font-weight: bold;"/>
+
+        <Label fx:id="lblPrecio"
+               text="0"
+               style="-fx-font-size: 22px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #247A3C;"/>
+
+    </VBox>
+
+    <Separator/>
+
+    <Label fx:id="lblMensaje"
+           text=""
+           wrapText="true"
+           maxWidth="400"
+           style="-fx-text-fill: #247A3C;
+                  -fx-font-size: 13px;"/>
+
+    <HBox alignment="CENTER" spacing="12">
+
+        <Button text="Confirmar recarga"
+                onAction="#confirmarRecarga"
+                prefHeight="38"
+                style="-fx-background-color: #247A3C;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-cursor: hand;"/>
+
+        <Button text="Limpiar"
+                onAction="#limpiarCampos"
+                prefHeight="38"/>
+
+    </HBox>
+
+</VBox>

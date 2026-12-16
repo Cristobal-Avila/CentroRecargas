@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.centrorecargas.controller.InicioController"
+      alignment="CENTER"
+      spacing="25"
+      prefWidth="850"
+      prefHeight="650"
+      style="-fx-background-color: #F4F6F8;">
+
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <!-- ENCABEZADO -->
+
+    <VBox alignment="CENTER"
+          spacing="10"
+          prefWidth="750"
+          style="-fx-background-color: #315B83;
+                 -fx-background-radius: 10;">
+
+        <padding>
+            <Insets top="25" bottom="25"/>
+        </padding>
+
+        <Label text="Centro de Recargas"
+               style="-fx-font-size: 30px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: white;"/>
+
+        <Label text="Sistema de gestión de compras y recargas"
+               style="-fx-font-size: 14px;
+                      -fx-text-fill: white;"/>
+    </VBox>
+
+    <!-- VISTA PÚBLICA -->
+
+    <VBox fx:id="vistaPublica"
+          alignment="CENTER"
+          spacing="20">
+
+        <Label text="Bienvenido"
+               style="-fx-font-size: 25px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #26384A;"/>
+
+        <Label text="¿Qué deseas hacer?"
+               style="-fx-font-size: 15px;
+                      -fx-text-fill: #687786;"/>
+
+        <HBox alignment="CENTER" spacing="25">
+
+            <Button fx:id="btnComprar"
+                    text="Comprar bidones"
+                    onAction="#abrirCompra"
+                    prefWidth="230"
+                    prefHeight="100"
+                    style="-fx-background-color: white;
+                           -fx-text-fill: #315B83;
+                           -fx-font-size: 17px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 10;
+                           -fx-border-color: #D5DDE5;
+                           -fx-border-radius: 10;
+                           -fx-cursor: hand;"/>
+
+            <Button fx:id="btnRecargar"
+                    text="Recargar bidones"
+                    onAction="#abrirRecarga"
+                    prefWidth="230"
+                    prefHeight="100"
+                    style="-fx-background-color: white;
+                           -fx-text-fill: #315B83;
+                           -fx-font-size: 17px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 10;
+                           -fx-border-color: #D5DDE5;
+                           -fx-border-radius: 10;
+                           -fx-cursor: hand;"/>
+
+        </HBox>
+
+        <Button fx:id="btnLogin"
+                text="Acceso administrativo"
+                onAction="#abrirLogin"
+                prefWidth="220"
+                prefHeight="40"
+                style="-fx-background-color: #315B83;
+                       -fx-text-fill: white;
+                       -fx-font-size: 13px;
+                       -fx-background-radius: 5;
+                       -fx-cursor: hand;"/>
+
+    </VBox>
+
+    <!-- VISTA DE EMPLEADOS Y ADMINISTRADORES -->
+
+    <VBox fx:id="vistaAdmin"
+          alignment="CENTER"
+          spacing="18"
+          visible="false"
+          managed="false">
+
+        <Label fx:id="lblBienvenida"
+               text="Bienvenido"
+               style="-fx-font-size: 24px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #26384A;"/>
+
+        <Label fx:id="lblRol"
+               text="Rol"
+               style="-fx-font-size: 14px;
+                      -fx-text-fill: #687786;"/>
+
+        <Label text="Panel administrativo"
+               style="-fx-font-size: 17px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #315B83;"/>
+
+        <!-- LOS BOTONES SE REORGANIZAN SEGÚN LOS PERMISOS -->
+
+        <GridPane fx:id="gridModulos"
+                  alignment="CENTER"
+                  hgap="15"
+                  vgap="15">
+
+            <Button fx:id="btnClientes"
+                    text="Clientes"
+                    onAction="#abrirClientes"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="0"
+                    GridPane.rowIndex="0"/>
+
+            <Button fx:id="btnBidones"
+                    text="Bidones"
+                    onAction="#abrirBidones"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="1"
+                    GridPane.rowIndex="0"/>
+
+            <Button fx:id="btnCompras"
+                    text="Compras"
+                    onAction="#abrirCompras"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="2"
+                    GridPane.rowIndex="0"/>
+
+            <Button fx:id="btnRecargas"
+                    text="Recargas"
+                    onAction="#abrirRecargas"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="0"
+                    GridPane.rowIndex="1"/>
+
+            <Button fx:id="btnHistorial"
+                    text="Historial"
+                    onAction="#abrirHistorial"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="1"
+                    GridPane.rowIndex="1"/>
+
+            <Button fx:id="btnEmpleados"
+                    text="Empleados"
+                    onAction="#abrirEmpleados"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="2"
+                    GridPane.rowIndex="1"/>
+
+            <Button fx:id="btnRoles"
+                    text="Roles"
+                    onAction="#abrirRoles"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="0"
+                    GridPane.rowIndex="2"/>
+
+            <Button fx:id="btnAsignarBidones"
+                    text="Asignar bidones"
+                    onAction="#abrirRegistroBidones"
+                    prefWidth="160"
+                    prefHeight="65"
+                    GridPane.columnIndex="1"
+                    GridPane.rowIndex="2"/>
+
+        </GridPane>
+
+        <Button fx:id="btnCerrarSesion"
+                text="Cerrar sesión"
+                onAction="#cerrarSesion"
+                prefWidth="180"
+                prefHeight="38"
+                style="-fx-background-color: #A94442;
+                       -fx-text-fill: white;
+                       -fx-background-radius: 5;
+                       -fx-cursor: hand;"/>
+
+    </VBox>
+
+    <Label text="Centro de Recargas · Gestión de servicios"
+           style="-fx-font-size: 11px;
+                  -fx-text-fill: #89939D;"/>
+
+</VBox>

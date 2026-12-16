@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.centrorecargas.controller.CompraController"
+      alignment="TOP_CENTER"
+      spacing="15"
+      prefWidth="650"
+      prefHeight="800">
+
+    <padding>
+        <Insets top="25" right="35" bottom="25" left="35"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <Button text="← Volver"
+                onAction="#volverInicio"
+                style="-fx-background-color: #e0e0e0;
+                       -fx-text-fill: #333333;
+                       -fx-cursor: hand;"/>
+
+        <Label text="Compra de bidones"
+               style="-fx-font-size: 25px;
+                      -fx-font-weight: bold;"/>
+
+    </HBox>
+
+    <Label text="Busca un cliente existente o registra uno nuevo."
+           style="-fx-text-fill: #777777;
+                  -fx-font-size: 14px;"/>
+
+    <Separator/>
+
+    <VBox spacing="10" maxWidth="450">
+
+        <Label text="Datos del cliente"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;"/>
+
+        <Label text="RUT del cliente"/>
+
+        <HBox spacing="10">
+
+            <TextField fx:id="txtRut"
+                       promptText="Ej: 12345678-9"
+                       HBox.hgrow="ALWAYS"/>
+
+            <Button text="Buscar"
+                    onAction="#buscarClientePorRut"
+                    prefWidth="100"
+                    style="-fx-background-color: #1565c0;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+        </HBox>
+
+        <Label text="Nombre completo"/>
+
+        <TextField fx:id="txtNombre"
+                   promptText="Ej: Juan Pérez"/>
+
+        <Label text="Teléfono"/>
+
+        <TextField fx:id="txtTelefono"
+                   promptText="Ej: 912345678"/>
+
+        <Label text="Correo electrónico (opcional)"/>
+
+        <TextField fx:id="txtCorreo"
+                   promptText="Ej: correo@ejemplo.cl"/>
+
+    </VBox>
+
+    <Label fx:id="lblCupo"
+           text="Busca al cliente ingresando su RUT."
+           wrapText="true"
+           maxWidth="450"
+           style="-fx-text-fill: #1565c0;
+                  -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <VBox spacing="10" maxWidth="450">
+
+        <Label text="Seleccionar bidones"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;"/>
+
+        <Label text="Capacidad"/>
+
+        <ComboBox fx:id="cmbCapacidad"
+                  prefWidth="450"
+                  promptText="Selecciona una capacidad"/>
+
+        <Label text="Cantidad"/>
+
+        <ComboBox fx:id="cmbCantidad"
+                  prefWidth="450"
+                  promptText="Selecciona una cantidad"/>
+
+        <Label fx:id="lblDisponibles"
+               text="Bidones disponibles: 0"
+               style="-fx-text-fill: #666666;"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+
+            <Label text="Precio total:"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;"/>
+
+            <Label fx:id="lblPrecio"
+                   text="5500"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2e7d32;"/>
+
+        </HBox>
+
+    </VBox>
+
+    <Button text="Confirmar compra"
+            onAction="#confirmarCompra"
+            prefWidth="250"
+            prefHeight="42"
+            style="-fx-background-color: #2e7d32;
+                   -fx-text-fill: white;
+                   -fx-font-size: 15px;
+                   -fx-font-weight: bold;
+                   -fx-cursor: hand;"/>
+
+    <Button text="Limpiar campos"
+            onAction="#limpiarCampos"
+            prefWidth="250"/>
+
+    <Label fx:id="lblMensaje"
+           wrapText="true"
+           maxWidth="450"
+           style="-fx-font-size: 13px;"/>
+
+</VBox>
